@@ -493,4 +493,168 @@
 \end{scene}
 \end{frame}
 \endgroup
+% China. One visit home: Dad first, then dinner and departure.
+\begingroup
+% Parents and student. #1 is the mouth.
+\newcommand{\chinamum}[1]{%
+  \filldraw[outline,fill=pine] (-1.17,-.42) .. controls (-1.45,.75) and (-.75,1.34) .. (0,1.30)
+    .. controls (.75,1.34) and (1.45,.75) .. (1.17,-.42) -- cycle;
+  \filldraw[outline,fill=toast!75!paper] (0,0) circle (1.05);
+  \filldraw[outline,fill=pine] (-.99,.36) .. controls (-.65,1.22) and (.65,1.22) .. (.99,.36)
+    .. controls (.55,.66) and (.10,.70) .. (-.10,.56) .. controls (-.35,.46) and (-.70,.50) .. cycle;
+  \foreach \x in {.12,.64} \fill[ink] (\x,.12) circle (.06);
+  \draw[outline] #1;}
+\newcommand{\chinadad}[1]{%
+  \filldraw[outline,fill=toast] (0,0) circle (1.09);
+  \filldraw[outline,fill=ink!55!paper] (-1.02,.38) -- (-.90,.93) -- (-.35,1.19) -- (.45,1.17)
+    -- (.92,.90) -- (1.01,.42) .. controls (.45,.76) and (-.45,.76) .. cycle;
+  \foreach \x in {.13,.66} {\fill[ink] (\x,.12) circle (.06);
+    \draw[ink,line width=1.6pt] (\x-.17,.34) -- (\x+.17,.36);}
+  \draw[outline] #1;}
+\newcommand{\chinakidhair}{%
+  \filldraw[outline,fill=ink] (-1.01,.38) .. controls (-.94,.98) and (-.40,1.25) .. (.08,1.17)
+    -- (.30,1.36) -- (.38,1.10) .. controls (.72,.98) and (.94,.72) .. (1.01,.38)
+    -- (.55,.62) -- (.40,.43) -- (.05,.66) -- (-.20,.47) -- (-.45,.67) -- cycle;}
+\def\mouthflat{(.25,-.31) -- (.52,-.31)}
+\def\mouthsmile{(.15,-.23) .. controls (.28,-.48) and (.55,-.48) .. (.68,-.22)}
+\def\mouthdown{(.17,-.43) .. controls (.30,-.22) and (.51,-.22) .. (.64,-.43)}
+\newcommand{\dish}[2]{%
+  \begin{scope}[shift={(#1,1.64)}]
+    \filldraw[outline,fill=paper] (0,.04) ellipse [x radius=.62cm,y radius=.17cm];
+    #2
+  \end{scope}}
+
+% Politics. Dad reacts as each answer lands.
+\begin{frame}[plain]
+\begin{scene}
+  % The window is there all along. Curtain width: open, then shut.
+  \filldraw[outline,fill=mint!35!paper] (6.15,2.15) rectangle (9.45,4.55);
+  \draw[outline] (7.8,2.15) -- (7.8,4.55) (6.15,3.35) -- (9.45,3.35);
+  \draw[outline,line width=2pt] (6.0,2.12) -- (9.6,2.12);
+  \alt<8>{\def\curtainw{1.96}}{\def\curtainw{.50}}
+  \foreach \s/\edge in {1/5.84,-1/9.76} {
+    \begin{scope}[shift={(\edge,0)},xscale=\s]
+      \filldraw[outline,fill=orange] (0,4.72) -- (\curtainw,4.72)
+        .. controls (\curtainw-.08,3.8) and (\curtainw+.07,2.9) .. (\curtainw,1.90) -- (0,1.90) -- cycle;
+      \foreach \f in {.28,.55,.80} \draw[ink!55,line width=.8pt] (\f*\curtainw,4.68) -- (\f*\curtainw,1.95);
+    \end{scope}}
+  \draw[ink,line width=2.2pt] (5.68,4.75) -- (9.92,4.75);
+  \only<2>{\speaker{1.15}{DAD}{12cm}{What do you think about\\the US--China trade war?}}
+  \only<3>{\speaker{8.55}{STUDENT}{6.8cm}{It's complicated.}}
+  \only<4>{\speaker{1.15}{DAD}{12cm}{What about\\Jensen Huang and Nvidia?}}
+  \only<5>{\speaker{8.55}{STUDENT}{6.8cm}{It's complicated.}}
+  \only<6>{\speaker{1.15}{DAD}{12cm}{What's your\\summer paper about?}}
+  \only<7>{\speaker{4.1}{STUDENT}{11.7cm}{It's about what You-Know-Who\\did during You-Know-When.}}
+
+  \only<1-7>{
+    \begin{scope}[shift={(4.3,2.68)}]
+      \alt<2,4,6>{\chinadad{\mouthsmile}}
+        {\alt<3,5>{\chinadad{\mouthdown}}{\chinadad{\mouthflat}}}
+    \end{scope}
+  }
+  \begin{scope}[shift={(11.3,2.66)}]
+    \filldraw[outline,fill=mint] (0,0) circle (1.08);
+    \chinakidhair
+    % A look over each shoulder before answering.
+    \alt<7>{\foreach \x in {-.83,-.30} {\draw[outline,fill=paper] (\x,.14) ellipse [x radius=.17cm,y radius=.12cm];
+        \fill[ink] (\x+.09,.14) circle (.065);}}
+      {\foreach \x in {-.71,-.18} \fill[ink] (\x,.14) circle (.065);}
+    \draw[outline] (-.58,-.31) -- (-.30,-.31);
+  \end{scope}
+  % Silent: Dad draws the curtains shut.
+  \only<8>{
+    \begin{scope}[shift={(4.85,2.68)}]
+      \chinadad{\mouthflat}
+      \draw[outline] (.90,-.30) -- (2.86,.55);
+      \filldraw[outline,fill=toast] (2.93,.58) circle (.19);
+    \end{scope}}
+  \draw[ink,line width=1pt] (1.1,1.56) -- (14.9,1.56);
+  \only<1>{\arrivalbag{China}{orange}{toast}}
+\end{scene}
+\end{frame}
+
+% Food. Mum's disappointment has consequences.
+\begin{frame}[plain]
+\begin{scene}
+  \only<1-7>{
+    \only<1>{\speaker{1.15}{MUM}{12cm}{Is there good Chinese food\\in Vancouver?}}
+    \only<2>{\speaker{10.2}{STUDENT}{4.8cm}{Yes.}}
+    \only<3>{\speaker{1.15}{MUM}{12cm}{Can you afford it\\on your stipend?}}
+    \only<4>{\speaker{10.2}{STUDENT}{4.8cm}{No.}}
+    \only<5>{\speaker{1.15}{MUM}{10cm}{Then what do you eat?}}
+    \only<6>{\speaker{7.7}{STUDENT}{7.8cm}{Faculty event\\leftover pizza.}}
+
+    \begin{scope}[shift={(4.3,2.68)}]
+      \alt<2-3>{\chinamum{\mouthsmile}}
+        {\alt<4-7>{\chinamum{\mouthdown}}{\chinamum{\mouthflat}}}
+    \end{scope}
+    % Eyes never leave the bowl.
+    \begin{scope}[shift={(11.3,2.78)}]
+      \begin{scope}[rotate=9]
+        \filldraw[outline,fill=mint] (0,0) circle (1.08);
+        \chinakidhair
+        \foreach \x in {-.71,-.15} {
+          \filldraw[draw=ink,line width=.8pt,fill=paper] (\x,.08) ellipse [x radius=.18cm,y radius=.22cm];
+          \fill[ink] (\x-.045,-.025) circle (.095);}
+        \filldraw[outline,fill=ink] (-.53,-.38) circle (.10);
+      \end{scope}
+      \draw[ink,line width=1.6pt] (.12,-.18) -- (-.55,-.40) (.18,-.33) -- (-.53,-.45);
+      \filldraw[outline,fill=mint] (.17,-.28) circle (.16);
+      \filldraw[outline,fill=paper] (-1.20,-.52) .. controls (-1.12,-1.30) and (.02,-1.30) .. (.10,-.52) -- cycle;
+      \draw[orange,line width=2pt] (-1.03,-.77) -- (-.07,-.77);
+    \end{scope}
+    \draw[ink,line width=1pt] (1.1,1.56) -- (14.9,1.56);
+  }
+  % Silent beat: reinforcements.
+  \only<7>{
+    \dish{6.45}{\foreach \x in {-.32,0,.32}
+      \filldraw[outline,fill=toast!45!paper] (\x-.19,.08) arc[start angle=180,end angle=0,radius=.19] -- cycle;}
+    \dish{7.90}{\filldraw[outline,fill=orange] (-.38,.20) .. controls (-.15,.50) and (.22,.45) .. (.30,.22)
+      -- (.50,.40) -- (.50,.06) -- (.30,.19) .. controls (.14,0) and (-.20,0) .. cycle;
+      \fill[ink] (-.22,.24) circle (.035);}
+    \dish{9.35}{\foreach \x/\y in {-.28/.18,0/.27,.28/.18,-.12/.13,.15/.12}
+      \filldraw[outline,fill=pine!65!mint] (\x,\y) circle (.15);}
+    \foreach \y in {2.35,2.62,2.89} \draw[ink!55,line width=.8pt] (5.55,\y) -- (5.98,\y);
+  }
+  % Departure.
+  \only<8>{
+    \node[anchor=west,font=\rmfamily\itshape\fontsize{23}{27}\selectfont] at (1.15,7.0) {One month later};
+    \node[anchor=west,text=pine,font=\rmfamily\itshape\large] at (1.15,6.25) {Back to Vancouver};
+    % Aircraft and stairs.
+    \filldraw[outline,fill=mint!35!paper] (16.1,6.15) -- (13.9,6.15)
+      .. controls (12.35,6.05) and (11.65,5.15) .. (11.65,4.35)
+      .. controls (11.75,3.50) and (12.7,3.10) .. (13.9,3.10) -- (16.1,3.10);
+    \filldraw[outline,fill=ink!80,rounded corners=5pt] (13.35,3.48) rectangle (14.35,5.35);
+    \foreach \x in {14.8,15.45} \filldraw[outline,fill=paper] (\x,4.75) circle (.19);
+    \draw[pine,line width=3pt] (11.65,4.0) -- (16,4.0);
+    \draw[outline] (11.75,1.56) -- (13.35,3.38) -- (14.35,3.38) (12.45,1.56) -- (14.05,3.38);
+    \foreach \i in {1,...,5} \draw[outline] ({11.75+\i*.267},{1.56+\i*.303}) -- ++(.70,0);
+    % Proud parents.
+    \begin{scope}[shift={(2.35,2.35)},scale=.70]
+      \chinamum{\mouthsmile}
+      \draw[outline] (.93,-.48) -- (1.45,.35); \filldraw[outline,fill=toast!75!paper] (1.50,.47) circle (.18);
+    \end{scope}
+    \begin{scope}[shift={(4.65,2.35)},scale=.70]
+      \chinadad{\mouthsmile}
+      \draw[outline] (.98,-.48) -- (1.50,.35); \filldraw[outline,fill=toast] (1.55,.47) circle (.18);
+    \end{scope}
+    % The student, considerably rounder, waving back.
+    \begin{scope}[shift={(9.15,3.37)}]
+      \filldraw[outline,fill=mint] (0,0) ellipse [x radius=2.05cm,y radius=1.80cm];
+      \begin{scope}[shift={(0,.62)},xscale=1.55] \chinakidhair \end{scope}
+      \foreach \x in {-.80,-.15} \fill[ink] (\x,.20) circle (.066);
+      \draw[outline] (-.78,-.27) .. controls (-.62,-.52) and (-.32,-.52) .. (-.17,-.27);
+      \foreach \x in {-1.25,.38} \fill[orange!55!mint] (\x,-.20) ellipse [x radius=.27cm,y radius=.16cm];
+      \draw[outline] (-.95,-.90) .. controls (-.60,-1.08) and (-.28,-1.08) .. (.05,-.90);
+      \draw[outline] (-1.82,.75) -- (-2.45,1.45); \filldraw[outline,fill=mint] (-2.52,1.55) circle (.23);
+      \foreach \r in {.40,.56} \draw[ink!60,line width=.8pt] (-2.52,1.55) ++(105:\r) arc[start angle=105,end angle=165,radius=\r];
+    \end{scope}
+    \node[text=pine,font=\sffamily\bfseries\large] at (9.15,5.75) {+20 kg};
+    \draw[ink,line width=1pt] (1.1,1.56) -- (14.9,1.56);
+  }
+\end{scene}
+\end{frame}
+
+\endgroup
+
 \end{document}
