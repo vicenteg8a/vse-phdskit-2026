@@ -25,6 +25,11 @@
     at (#1,6.88) {#4};}
 
 
+% Each vignette is named on its arrival slide by the question that sets it off.
+\newcommand{\vignettetitle}[1]{%
+  \node[anchor=west,font=\sffamily\bfseries\small,text=pine] at (1.15,7.8)
+    {\MakeUppercase{#1}};}
+
 % The luggage tag is also the location cue on arrival.
 \newcommand{\arrivalbag}[3]{%
   % The flight path and city tag share the silent arrival overlay.
@@ -54,6 +59,52 @@
     \end{scope}
   \end{scope}}
 
+% Small props for the middle of the table.
+\newcommand{\tuft}[1]{\begin{scope}[shift={(#1,0)}]
+  \draw[pine,line width=.9pt] (0,0) -- (-.13,.30) (0,0) -- (0,.40) (0,0) -- (.14,.28);
+  \end{scope}}
+\newcommand{\fieldperson}[4]{% x, scale, head colour, shirt colour
+  \begin{scope}[shift={(#1,0)},scale=#2]
+    \draw[outline,line width=.8pt] (-.09,.02) -- (-.09,.40) (.09,.02) -- (.09,.40);
+    \filldraw[outline,line width=.8pt,fill=#4,rounded corners=3pt] (-.22,.34) rectangle (.22,.96);
+    \filldraw[outline,line width=.8pt,fill=#3] (0,1.20) circle (.23);
+    \foreach \x in {-.08,.08} \fill[ink] (\x,1.23) circle (.028);
+  \end{scope}}
+
+% Mother's expressions, reused in the walk-out.
+\newcommand{\eyesnormal}{\foreach \x in {.12,.65} \fill[ink] (\x,.15) circle (.06);}
+\newcommand{\mouthflat}{\draw[outline] (.30,-.31) -- (.51,-.32);}
+\newcommand{\mouthfrown}{\draw[outline] (.33,-.32) .. controls (.40,-.25) .. (.47,-.32);}
+\newcommand{\mouthwobble}{\draw[outline] (.26,-.31) .. controls (.34,-.24) and (.42,-.39) .. (.52,-.30);}
+\newcommand{\browslevel}{%
+  \draw[ink,line width=.9pt] (-.04,.34) .. controls (.08,.37) .. (.24,.34);
+  \draw[ink,line width=.9pt] (.47,.34) .. controls (.60,.38) .. (.76,.34);}
+\newcommand{\browsraised}{%
+  \draw[ink,line width=.9pt] (-.04,.34) .. controls (.08,.37) .. (.24,.34);
+  \draw[ink,line width=.9pt] (.43,.50) .. controls (.56,.63) and (.69,.63) .. (.79,.56);}
+\newcommand{\eyessideeye}{\foreach \x in {.12,.65} {%
+  \filldraw[draw=ink,line width=.6pt,fill=paper] (\x,.14) ellipse [x radius=.115,y radius=.085];
+  \fill[ink] (\x-.06,.14) circle (.042);
+  \fill[orange!65!paper] (\x-.13,.152) rectangle (\x+.13,.25);
+  \draw[ink,line width=.9pt] (\x-.125,.152) -- (\x+.125,.152);}}
+\newcommand{\motherhead}[3]{% eyes, mouth, brows
+  \filldraw[outline,fill=pine] (-.74,.76) circle (.43);
+  \filldraw[outline,fill=orange!65!paper] (0,0) circle (1.07);
+  % Hair pulled back from the forehead.
+  \filldraw[outline,fill=pine] (-.985,.418) arc[start angle=157,end angle=72,radius=1.07]
+    .. controls (-.02,.74) and (-.66,.62) .. (-.985,.418) -- cycle;
+  \filldraw[outline,fill=toast,line width=.8pt] (-1.03,-.08) circle (.075);
+  #1 #2 #3}
+% She turns toward the left edge with a sideways look.
+\newcommand{\motherwalkB}[2]{\begin{scope}[shift={(#1,#2)},xscale=-1]
+  \motherhead{\eyessideeye}{\mouthflat}{\browslevel}\end{scope}}
+\newcommand{\coin}[3]{\filldraw[outline,line width=.8pt,fill=toast] (#1,#2) circle (#3);
+  \draw[outline,line width=.5pt] (#1,#2) circle (#3*.62);}
+\newcommand{\speakerS}[4]{%
+  \node[anchor=west,font=\sffamily\bfseries\scriptsize,text=pine] at (#1,7.25) {#2};
+  \node[anchor=north west,align=left,text width=#3,font=\rmfamily\fontsize{21}{25}\selectfont]
+    at (#1,6.88) {#4};}
+
 \begin{document}
 \begin{frame}[plain]
 \begin{scene}
@@ -80,45 +131,58 @@
 \end{scene}
 \end{frame}
 
-% One scene, four clicks through the conversation. The last click is the uncle's reaction.
+% One scene, six clicks through the conversation. The uncle is lost at click 6,
+% then the last click is a silent beat where both of them are a little uncomfortable.
 \begin{frame}[plain]
 \begin{scene}
   \only<2>{\speaker{1.15}{UNCLE}{8cm}{What's the PhD in again?}}
   \only<3>{\speaker{8.55}{STUDENT}{6.8cm}{Economics.}}
   \only<4>{\speaker{1.15}{UNCLE}{8cm}{Oh, right. What part?}}
   \only<5>{\speaker{8.55}{STUDENT}{6.8cm}{Caste and religion\\in India.}}
+  \only<6>{\speaker{1.15}{UNCLE}{8cm}{Oh\ldots}}
+  \only<6>{\node[font=\sffamily\bfseries\Large,text=pine] at (5.65,3.98) {?};}
 
-  % Uncle, in glasses. His cup stops halfway up on the last beat.
+  % Uncle, in glasses. On the last beat his cup stops halfway up
+  % and his eyes slide away from the student.
   \begin{scope}[shift={(4.4,2.7)}]
     \filldraw[outline,fill=toast] (0,0) circle (1.12);
     \draw[outline] (-.90,.27) -- (-.53,.19);
     \foreach \x in {-.22,.57}
       \draw[outline,rounded corners=2pt] (\x-.28,.36) rectangle (\x+.26,-.01);
     \draw[outline] (.04,.22) -- (.29,.22);
-    \foreach \x in {-.13,.67} \fill[ink] (\x,.16) circle (.06);
-    \alt<6>{\draw[outline] (.14,-.30) -- (.39,-.30);}
+    \alt<7>{\foreach \x in {-.24,.56} \fill[ink] (\x,.14) circle (.06);}
+      {\foreach \x in {-.13,.67} \fill[ink] (\x,.16) circle (.06);}
+    \alt<7>{\draw[outline] (.14,-.29) -- (.38,-.32);}
+      {\alt<6>{% Lost: one brow up over the glasses and a wobbly mouth.
+        \draw[ink,line width=.9pt] (.33,.50) .. controls (.47,.66) and (.65,.66) .. (.80,.56);
+        \draw[outline] (.10,-.30) .. controls (.18,-.23) and (.28,-.38) .. (.40,-.29);}
       {\alt<3-4>{% He remembers now.
         \draw[outline] (.04,-.23) .. controls (.16,-.48) and (.43,-.48) .. (.54,-.20);}
-        {\draw[outline] (.13,-.27) .. controls (.25,-.36) .. (.40,-.25);}}
-    \alt<6>{\def\cuplift{5mm}}{\def\cuplift{0mm}}
+        {\draw[outline] (.13,-.27) .. controls (.25,-.36) .. (.40,-.25);}}}
+    \alt<7>{\def\cuplift{5mm}}{\def\cuplift{0mm}}
     \begin{scope}[yshift=\cuplift]
       \draw[outline,fill=paper] (1.73,-.88) circle (.15);
       \filldraw[outline,fill=orange,rounded corners=2pt] (1.24,-1.11) rectangle (1.70,-.72);
       \draw[outline] (.87,-.51) .. controls (1.03,-.88) .. (1.36,-.88);
     \end{scope}
   \end{scope}
-  % Student, still wearing a scarf.
+  % Student, still wearing a scarf. On the last beat she looks down,
+  % her brows tilt up a little and the smile flattens.
   \begin{scope}[shift={(11.3,2.66)}]
     \filldraw[outline,fill=mint] (0,0) circle (1.08);
-    \foreach \x in {-.71,-.18} \fill[ink] (\x,.16) circle (.066);
-    \draw[outline] (-.57,-.24) .. controls (-.45,-.30) .. (-.34,-.23);
+    \alt<7>{
+      \foreach \x in {-.66,-.13} \fill[ink] (\x,.10) circle (.066);
+      \draw[ink,line width=.9pt] (-.86,.30) -- (-.62,.35) (-.24,.35) -- (.00,.30);
+      \draw[outline] (-.55,-.27) .. controls (-.47,-.24) and (-.42,-.27) .. (-.35,-.25);}
+     {\foreach \x in {-.71,-.18} \fill[ink] (\x,.16) circle (.066);
+      \draw[outline] (-.57,-.24) .. controls (-.45,-.30) .. (-.34,-.23);}
     \filldraw[outline,fill=pine] (.34,-.84) -- (.63,-.75) -- (.94,-1.35) --
       (.63,-1.42) -- cycle;
     \filldraw[outline,fill=pine] (-.82,-.64) .. controls (-.16,-.91) .. (.86,-.57)
       -- (.80,-.84) .. controls (0,-1.12) .. (-.71,-.88) -- cycle;
   \end{scope}
   \draw[ink,line width=1pt] (1.1,1.56) -- (14.9,1.56);
-  \only<1>{\arrivalbag{Mexico City}{orange}{toast}}
+  \only<1>{\vignettetitle{What do you study again?}\arrivalbag{Mexico City}{orange}{toast}}
 \end{scene}
 \end{frame}
 
@@ -169,7 +233,7 @@
     \draw[outline] (-.53,-.31) .. controls (-.39,-.37) .. (-.28,-.28);
   \end{scope}
   \draw[ink,line width=1pt] (1.1,1.56) -- (14.9,1.56);
-  \only<1>{\arrivalbag{London}{pine}{mint}}
+  \only<1>{\vignettetitle{How much is the rent?}\arrivalbag{London}{pine}{mint}}
 
   % The folded map opens across the table with the final line.
   \only<7>{
@@ -182,6 +246,127 @@
         (.86,.22) .. controls (1.36,.43) and (1.51,.02) .. (1.93,.11);
       \draw[ink!50,thin] (-.73,-.58) -- (-.73,.68) (.69,-.30) -- (.69,.96);
     \end{scope}}
+\end{scene}
+\end{frame}
+
+% A third student arrives. At click 9 Mum is confused;
+% at click 10 the student is deep in the technicalities and Mum is on her way out.
+\begin{frame}[plain]
+\begin{scene}
+  \only<2>{\speaker{1.15}{MOTHER}{10.5cm}{How do you plan to\\conduct your research?}}
+  \only<3>{\speaker{8.55}{STUDENT}{6.8cm}{I want to run\\experiments!}}
+  \only<4>{\speaker{1.15}{MOTHER}{14.2cm}{So, in a laboratory with chemicals\\and rats, to study\ldots{}\,economics?}}
+  \only<5>{\speaker{4.4}{STUDENT}{11.4cm}{No, the lab is in the `field'\\and the subjects are people.}}
+  \only<6>{\speaker{1.15}{MOTHER}{10.5cm}{And what will you\\make them do?}}
+  \only<7>{\speakerS{2.4}{STUDENT}{13.2cm}{Play dictator games! We give them\\money, and they can decide how much\\to keep and share with others.}}
+  \only<8>{\speaker{1.15}{MOTHER}{10.5cm}{But why would they\\give away free money?}}
+  \only<9>{\speakerS{2.4}{STUDENT}{13.2cm}{Because it depends who's on the other\\side. People trust and give more to\\their own group than to outsiders.}}
+  \only<10>{\speakerS{2.4}{STUDENT}{13.2cm}{Then we regress giving on treatment,\\with session fixed effects, clustering\\errors by group, and the interaction\ldots}}
+
+  % Mother, with a bun and a cup of chai. Her brow goes up when the lab appears,
+  % and again when the money does. At click 9 she is lost.
+  \only<1-9>{
+    \begin{scope}[shift={(4.0,2.65)}]
+      \motherhead
+        {\eyesnormal}
+        {\alt<4,8>{\mouthfrown}{\alt<9>{\mouthwobble}{\mouthflat}}}
+        {\alt<4,6,8,9>{\browsraised}{\browslevel}}
+      % The cup stops halfway up on the last question.
+      \alt<6>{\def\cuplift{5mm}}{\def\cuplift{0mm}}
+      \begin{scope}[yshift=\cuplift]
+        \draw[outline,fill=paper] (1.73,-.88) circle (.15);
+        \filldraw[outline,fill=orange,rounded corners=2pt] (1.24,-1.11) rectangle (1.70,-.72);
+        \draw[outline] (.87,-.51) .. controls (1.03,-.88) .. (1.36,-.88);
+      \end{scope}
+    \end{scope}}
+  \only<9>{\node[font=\sffamily\bfseries\Large,text=pine] at (5.25,3.85) {?};}
+  % She turns, leaves the cup on the table, and gives a sideways look on her way out.
+  \only<10-11>{
+    \begin{scope}[shift={(4.0,2.65)}]
+      \draw[outline,fill=paper] (1.73,-.88) circle (.15);
+      \filldraw[outline,fill=orange,rounded corners=2pt] (1.24,-1.11) rectangle (1.70,-.72);
+    \end{scope}}
+  \only<10>{\motherwalkB{2.45}{2.72}}
+
+  % Student, long ponytail, still wearing her Vancouver scarf.
+  % She is grinning through the whole pitch and does not notice anything.
+  \begin{scope}[shift={(11.3,2.66)}]
+    \filldraw[outline,fill=pine] (.72,.78) .. controls (1.65,.95) and (1.95,.05) .. (1.55,-.62)
+      .. controls (1.35,-.22) and (1.12,-.10) .. (.88,-.12) -- cycle;
+    \filldraw[outline,fill=mint] (0,0) circle (1.08);
+    \filldraw[outline,fill=pine] (.935,.54) arc[start angle=30,end angle=118,radius=1.08]
+      .. controls (-.12,.58) and (.40,.40) .. (.935,.54) -- cycle;
+    \foreach \x in {-.71,-.18} \fill[ink] (\x,.16) circle (.066);
+    % Last frame: the grin is gone and the brows slope up in the middle.
+    \only<11>{\draw[ink,line width=.9pt] (-.84,.29) -- (-.60,.38) (-.30,.38) -- (-.06,.29);}
+    \alt<3,7,9-10>{\draw[outline] (-.66,-.20) .. controls (-.50,-.45) .. (-.30,-.19);}
+      {\alt<6>{\draw[outline] (-.60,-.25) .. controls (-.46,-.28) and (-.40,-.26) .. (-.31,-.17);}
+        {\alt<11>{\draw[outline] (-.64,-.33) .. controls (-.47,-.17) .. (-.30,-.31);}
+          {\draw[outline] (-.57,-.24) .. controls (-.45,-.30) .. (-.34,-.23);}}}
+    \filldraw[outline,fill=pine] (.34,-.84) -- (.63,-.75) -- (.94,-1.35) --
+      (.63,-1.42) -- cycle;
+    \filldraw[outline,fill=pine] (-.82,-.64) .. controls (-.16,-.91) .. (.86,-.57)
+      -- (.80,-.84) .. controls (0,-1.12) .. (-.71,-.88) -- cycle;
+  \end{scope}
+
+  % Mother's idea of a lab, laid out on the table.
+  \only<4>{
+    \begin{scope}[shift={(7.35,1.56)}]
+      \filldraw[outline,fill=paper] (-.13,.98) -- (-.13,.62) -- (-.50,.02) -- (.50,.02)
+        -- (.13,.62) -- (.13,.98) -- cycle;
+      \fill[mint!60!pine] (-.33,.30) -- (-.47,.04) -- (.47,.04) -- (.33,.30) -- cycle;
+      \draw[outline,line width=.8pt] (-.13,.98) -- (-.13,.62) -- (-.50,.02) -- (.50,.02)
+        -- (.13,.62) -- (.13,.98);
+      \draw[outline,line width=.8pt] (-.19,.98) -- (.19,.98);
+      \draw[ink,line width=.7pt] (-.04,.45) circle (.04) (.12,.62) circle (.03);
+    \end{scope}
+    \begin{scope}[shift={(9.0,1.56)}]
+      \draw[outline,line width=.9pt] (.40,.22) .. controls (.72,.12) and (.82,.52) .. (1.08,.42);
+      \filldraw[outline,fill=ink!15!paper] (0,.24) ellipse [x radius=.46,y radius=.24];
+      \filldraw[outline,fill=ink!15!paper] (-.46,.20) -- (-.74,.15) -- (-.46,.33) -- cycle;
+      \filldraw[outline,line width=.8pt,fill=orange!35!paper] (-.20,.43) circle (.11);
+      \fill[ink] (-.40,.28) circle (.03);
+      \fill[ink] (-.75,.15) circle (.03);
+      \draw[outline,line width=.8pt] (-.18,.02) -- (-.18,0) (.18,.02) -- (.18,0);
+    \end{scope}
+  }
+
+  % The field: tall grass and people, standing about as subjects.
+  \only<5-11>{
+    \begin{scope}[shift={(0,1.56)}]
+      \foreach \x in {6.35,6.62,7.52,7.84,8.52,8.86,9.62,9.90} {\tuft{\x}}
+    \end{scope}}
+  \only<5-8>{
+    \begin{scope}[shift={(0,1.56)}]
+      \fieldperson{6.95}{1.30}{toast}{pine}
+      \fieldperson{8.10}{1.12}{orange!65!paper}{mint}
+      \fieldperson{9.25}{1.22}{mint}{orange}
+    \end{scope}}
+  % Once groups matter, two of the three share a shirt colour.
+  \only<9-11>{
+    \begin{scope}[shift={(0,1.56)}]
+      \fieldperson{6.95}{1.30}{toast}{pine}
+      \fieldperson{8.10}{1.12}{orange!65!paper}{pine}
+      \fieldperson{9.25}{1.22}{mint}{orange}
+    \end{scope}}
+
+  % Dictator game: the money sits above the middle person.
+  \only<7-8>{
+    \foreach \y in {3.42,3.56,3.70} {
+      \filldraw[outline,line width=.8pt,fill=toast,rounded corners=2pt]
+        (7.86,\y-.06) rectangle (8.34,\y+.06);}}
+  % More goes to the same-coloured person than to the other one.
+  \only<9-11>{
+    \draw[pine!65,line width=1pt,dash pattern=on 3pt off 4pt]
+      (7.92,3.28) .. controls (7.70,3.95) and (7.25,3.95) .. (7.02,3.72);
+    \draw[pine!65,line width=1pt,dash pattern=on 3pt off 4pt]
+      (8.30,3.22) .. controls (8.62,3.72) and (9.00,3.78) .. (9.22,3.50);
+    \coin{7.50}{3.84}{.19}
+    \coin{8.80}{3.62}{.10}
+  }
+
+  \draw[ink,line width=1pt] (1.1,1.56) -- (14.9,1.56);
+  \only<1>{\vignettetitle{So, how will you do your research?}\arrivalbag{Bombay}{orange}{toast}}
 \end{scene}
 \end{frame}
 
@@ -225,7 +410,7 @@
       \indiastudentexpression
     \end{scope}
     \draw[ink,line width=1pt] (1.1,1.56) -- (14.9,1.56);
-    \only<1>{\arrivalbag{India}{orange}{toast}}
+    \only<1>{\vignettetitle{What impact does your research have?}\arrivalbag{India}{orange}{toast}}
   }
 
   % Silent reaction.
@@ -493,6 +678,71 @@
 \end{scene}
 \end{frame}
 \endgroup
+
+% A fifth student, at home. Mother has tea and many questions.
+% A silent beat on overlay 1 and a silent reaction on overlay 10.
+\begin{frame}[plain]
+\begin{scene}
+  \only<2>{\speaker{1.15}{MOTHER}{13.7cm}{So, what do you do every day?\\Do you still have classes?}}
+  \only<3>{\speaker{2.05}{STUDENT}{13.7cm}{No, coursework is over.\\Now I'm trying to find\\a research question.}}
+  \only<4>{\speaker{1.15}{MOTHER}{13.7cm}{Oh, you don't even have a question?}}
+  \only<5>{\speaker{3.1}{STUDENT}{12.6cm}{Finding a good\\research question is very hard.}}
+  \only<6>{\speaker{1.15}{MOTHER}{13.7cm}{Really? I have so many questions.}}
+  \only<7>{\speaker{1.15}{MOTHER}{13.7cm}{Why did you leave\\a perfectly good job?}}
+  \only<8>{\speaker{1.15}{MOTHER}{13.7cm}{Why did you go all the way\\to Canada?}}
+  \only<9>{\speaker{1.15}{MOTHER}{13.7cm}{Why are you always stressed/crying?}}
+  % Mother: bun, bindi, small gold earring, and tea. Concern, not anger.
+  \begin{scope}[shift={(4.1,2.65)}]
+    \filldraw[outline,fill=pine] (-.83,.72) circle (.41);
+    \filldraw[outline,fill=toast] (0,0) circle (1.07);
+    \path[outline,fill=pine] (-1.04,.25) arc[start angle=166,end angle=38,radius=1.07]
+      .. controls (.53,.53) and (.18,.72) .. (-.08,.51)
+      .. controls (-.32,.33) and (-.67,.50) .. (-1.04,.25) -- cycle;
+    \foreach \x in {.12,.65} \fill[ink] (\x,.10) circle (.06);
+    \fill[orange] (.385,.38) circle (.065);
+    \draw[outline,fill=orange] (-.84,-.29) circle (.105);
+    \alt<4,7-10>{
+      \draw[ink,line width=.9pt] (-.02,.28) .. controls (.09,.35) .. (.25,.30);
+      \draw[ink,line width=.9pt] (.49,.31) .. controls (.65,.40) .. (.78,.34);
+    }{
+      \draw[ink,line width=.9pt] (-.02,.27) .. controls (.10,.31) .. (.25,.27);
+      \draw[ink,line width=.9pt] (.49,.27) .. controls (.65,.31) .. (.78,.27);
+    }
+    \alt<6>{\draw[outline] (.26,-.28) .. controls (.39,-.46) and (.58,-.43) .. (.68,-.25);}
+      {\draw[outline] (.30,-.31) -- (.53,-.32);}
+    \begin{scope}[shift={(1.39,-.88)}]
+      \draw[outline,fill=paper] (.46,.10) circle (.13);
+      \filldraw[outline,fill=orange,rounded corners=2pt] (0,-.12) rectangle (.43,.24);
+      \draw[outline] (-.52,.22) .. controls (-.32,-.13) .. (.08,.04);
+    \end{scope}
+  \end{scope}
+  % Student: long hair, mint face and progressively defeated expression.
+  \begin{scope}[shift={(11.3,2.65)}]
+    \filldraw[outline,fill=pine] (-1.02,.35)
+      .. controls (-1.10,1.22) and (.73,1.47) .. (1.02,.36)
+      .. controls (1.18,-.20) and (1.17,-.67) .. (1.31,-1.07)
+      -- (.55,-1.07) -- (-.55,-1.07) -- (-1.18,-1.07)
+      .. controls (-1.02,-.62) and (-1.12,-.08) .. (-1.02,.35) -- cycle;
+    \filldraw[outline,fill=mint] (0,0) circle (1.06);
+    \path[outline,fill=pine] (-.98,.40) arc[start angle=158,end angle=20,radius=1.06]
+      .. controls (.52,.40) and (.09,.39) .. (-.18,.70)
+      .. controls (-.39,.49) and (-.67,.40) .. (-.98,.40) -- cycle;
+    \alt<10>{
+      \foreach \x in {-.56,-.06} \fill[ink] (\x,.08) circle (.063);
+      \draw[outline] (-.46,-.33) -- (-.18,-.33);
+      \draw[ink!55,line width=.65pt] (-.67,-.07) -- (-.46,-.07) (-.17,-.07) -- (.04,-.07);
+    }{\alt<7-9>{
+      \foreach \x in {-.60,-.10} \fill[ink] (\x,.12) circle (.063);
+      \draw[outline] (-.49,-.32) .. controls (-.40,-.24) and (-.29,-.24) .. (-.19,-.32);
+    }{
+      \foreach \x in {-.67,-.16} \fill[ink] (\x,.14) circle (.063);
+      \draw[outline] (-.55,-.28) .. controls (-.43,-.34) .. (-.31,-.26);
+    }}
+  \end{scope}
+  \draw[ink,line width=1pt] (1.1,1.56) -- (14.9,1.56);
+\end{scene}
+\end{frame}
+
 % China. One visit home: Dad first, then dinner and departure.
 \begingroup
 % Parents and student. #1 is the mouth.
